@@ -1,57 +1,140 @@
 const RANKINGS_DIR = './rankings';
-const OPENINGS_JSON_FILE = 'openings.json';
-const OLD_FULL_OPENINGS_JSON_FILE = './rankings/openings.json';
+const MANIFEST_FILE = 'index.json';
 const LINK_ICON = './res/foreign.png';
-const YEAR_QUERY_PARAM = 'year';
-const VALID_YEARS = [2021, 2022, 2023, 2024, 2025];
-const DEFAULT_YEAR = VALID_YEARS[VALID_YEARS.length - 1];
+const COLLECTION_QUERY_PARAM = 'c';
+const YEAR_QUERY_PARAM = 'y';
+const LEGACY_YEAR_QUERY_PARAM = 'year';
 const DEFAULT_MARQUEE_SPEED = 0.20; // px per frame
+const DEFAULT_TIER_COLOR = '#888888';
+const MEDAL_COLORS = ['#d4af37', '#a8a9ad', '#cd7f32']; // gold, silver, bronze
+// Brand line above the title; the common yearly case uses this, standalone
+// collections override it via the manifest's `kicker` field.
+const DEFAULT_KICKER = 'Anime Year in Review';
 
 let marqueeAnimationFrame = undefined;
 let marqueeSpeed = DEFAULT_MARQUEE_SPEED;
 
-function parseYear(rawYear) {
-  const parsedYear = parseInt(rawYear);
+// Populated from the manifest at boot. Ordering drives the collection dropdown.
+let collections = [];
 
-  if (parsedYear && VALID_YEARS.includes(parsedYear)) {
-    return parsedYear;
-  } else {
-    return DEFAULT_YEAR;
+function getCollection(id) {
+  return collections.find(collection => collection.id === id);
+}
+
+function isYearly(collection) {
+  return collection && collection.type === 'yearly';
+}
+
+function resolvePath(collection, year) {
+  const relative = collection.path.replace('{year}', `${year}`);
+  return `${RANKINGS_DIR}/${relative}`;
+}
+
+// A slice is a year for yearly collections, or null for standalone lists.
+function resolveSlice(collection, requestedYear) {
+  if (!isYearly(collection)) {
+    return null;
   }
+  const year = parseInt(requestedYear);
+  return collection.years.includes(year) ? year : collection.years[0];
 }
 
-function getRankingYear() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const rawQueryYear = urlParams.get(YEAR_QUERY_PARAM);
-  return parseYear(rawQueryYear);
-}
-
-document.addEventListener('DOMContentLoaded', (event) => {
-  // Initialize video default volume
+document.addEventListener('DOMContentLoaded', () => {
   const video = document.getElementById('opening-video');
   video.volume = 0.5;
-  // Pull year from query param and load json file
-  const initialYear = getRankingYear();
-  const select = document.getElementById('year-select');
-  select.value = `${initialYear}`;
-  loadYear(initialYear);
+
+  fetch(`${RANKINGS_DIR}/${MANIFEST_FILE}`, { cache: 'no-store' })
+    .then(response => response.json())
+    .then(manifest => {
+      collections = manifest.collections;
+      populateCollectionSelect();
+
+      const initial = getInitialState();
+      applyState(initial.collectionId, initial.year);
+    });
 });
 
-function loadYear(year) {
-  if (!VALID_YEARS.includes(year)) {
-    alert(`No rankings available for year: ${year}`)
+// Resolve the starting collection + slice from the URL, honouring the legacy
+// ?year= links that predate multi-collection support.
+function getInitialState() {
+  const params = new URLSearchParams(window.location.search);
+  const requestedId = params.get(COLLECTION_QUERY_PARAM);
+  const collection = getCollection(requestedId) || collections[0];
+
+  const requestedYear = params.get(YEAR_QUERY_PARAM) || params.get(LEGACY_YEAR_QUERY_PARAM);
+  return { collectionId: collection.id, year: resolveSlice(collection, requestedYear) };
+}
+
+function populateCollectionSelect() {
+  const select = document.getElementById('collection-select');
+  select.innerHTML = '';
+  collections.forEach(collection => {
+    const option = document.createElement('option');
+    option.value = collection.id;
+    option.innerHTML = collection.label;
+    select.appendChild(option);
+  });
+}
+
+function populateYearSelect(collection) {
+  const select = document.getElementById('year-select');
+  select.innerHTML = '';
+
+  if (!isYearly(collection)) {
+    select.hidden = true;
     return;
   }
 
-  fetch(`${RANKINGS_DIR}/${year}/${OPENINGS_JSON_FILE}`)
+  collection.years.forEach(year => {
+    const option = document.createElement('option');
+    option.value = `${year}`;
+    option.innerHTML = `${year}`;
+    select.appendChild(option);
+  });
+  select.hidden = false;
+}
+
+function syncControls(collection, year) {
+  document.getElementById('collection-select').value = collection.id;
+  populateYearSelect(collection);
+  if (isYearly(collection)) {
+    document.getElementById('year-select').value = `${year}`;
+  }
+}
+
+function updateUrl(collection, year) {
+  const params = new URLSearchParams();
+  params.set(COLLECTION_QUERY_PARAM, collection.id);
+  if (isYearly(collection)) {
+    params.set(YEAR_QUERY_PARAM, `${year}`);
+  }
+  history.replaceState(null, '', `?${params.toString()}`);
+}
+
+function applyState(collectionId, year) {
+  const collection = getCollection(collectionId);
+  if (!collection) {
+    alert(`No rankings available for: ${collectionId}`);
+    return;
+  }
+
+  const slice = resolveSlice(collection, year);
+  syncControls(collection, slice);
+  updateUrl(collection, slice);
+  document.getElementById('brand-kicker').textContent = collection.kicker || DEFAULT_KICKER;
+
+  fetch(resolvePath(collection, slice), { cache: 'no-store' })
     .then(response => response.json())
     .then(json => buildRankings(json));
 }
 
+function collectionSelected(selectObject) {
+  applyState(selectObject.value, null);
+}
 
 function yearSelected(selectObject) {
-  const year = parseYear(selectObject.value);
-  loadYear(year);
+  const collectionId = document.getElementById('collection-select').value;
+  applyState(collectionId, parseInt(selectObject.value));
 }
 
 function stopMarquee() {
@@ -78,7 +161,6 @@ function playVideo(url) {
 }
 
 function stopVideo() {
-  console.log('closing video');
   const modal = document.getElementById('modal');
   const video = document.getElementById('opening-video');
 
@@ -96,11 +178,15 @@ function onModalClick() {
 
 
 function getRankingParentElement() {
-  return document.getElementById('opening-ranking');
+  return document.getElementById('ranking');
 }
 
 function getAwardsParentElement() {
   return document.getElementById('awards');
+}
+
+function getAwardsContainerElement() {
+  return document.getElementById('awards-container');
 }
 
 function getMarqueeTrackElement() {
@@ -127,17 +213,18 @@ function clearMarquee() {
 }
 
 function buildRankings(json) {
-  console.log(json);
   clearMarquee();
   clearRankings();
-  // Let's just spit it out real quick
   const rankingParent = getRankingParentElement();
 
   // Write out the tiers
-  const tiers = json.tiers;
-  const openings = json.openings;
+  const tiers = json.tiers || [];
+  const entries = json.entries;
   const ranking = json.ranking;
-  const awards = json.awards;
+  const hasAwards = json.awards !== undefined;
+  const awards = json.awards || [];
+
+  rankingParent.classList.toggle('no-tiers', tiers.length === 0);
 
 
   let colors = [];
@@ -166,6 +253,8 @@ function buildRankings(json) {
 
   // Write out the awards!
   const awardsParent = getAwardsParentElement();
+  const awardsContainer = getAwardsContainerElement();
+  awardsContainer.style.display = hasAwards ? '' : 'none';
 
   awards.forEach(award => {
     let container = document.createElement('div');
@@ -178,7 +267,7 @@ function buildRankings(json) {
 
     let op = document.createElement('a');
     op.classList.add('award-op')
-    let opening = openings[award.index]
+    let opening = entries[award.index]
     op.innerHTML = opening.name;
 
     if (opening.showURL.indexOf('youtu') >= 0) {
@@ -193,87 +282,85 @@ function buildRankings(json) {
     awardsParent.appendChild(container);
   });
 
-  const coverImages = openings.map(op => op.coverImage).filter(url => url && url.length > 0);
+  const coverImages = entries.map(entry => entry.coverImage).filter(url => url && url.length > 0);
   // Shuffle the images
   for (let i = coverImages.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [coverImages[i], coverImages[j]] = [coverImages[j], coverImages[i]];
   }
 
-  // Construct cover marquee
-  const marqueeTrack = getMarqueeTrackElement();
-  const slotWidth = 135; // px, 125 image + 10 gap
+  // Construct cover marquee — skipped when entries carry no cover images.
+  if (coverImages.length > 0) {
+    const marqueeTrack = getMarqueeTrackElement();
+    const slotWidth = 135; // px, 125 image + 10 gap
 
-  // Figure out how many images we need to fill the screen + buffer
-  const parentWidth = marqueeTrack.parentElement.clientWidth;
-  const numImages = Math.ceil(parentWidth / slotWidth) + 2;
-  console.log(`Marquee parent width: ${parentWidth}, num images: ${numImages}`);
+    // Figure out how many images we need to fill the screen + buffer
+    const parentWidth = marqueeTrack.parentElement.clientWidth;
+    const numImages = Math.ceil(parentWidth / slotWidth) + 2;
 
-  const activeSlots = [];
-  let headIndex = 0;
-  // let offset = parentWidth; // Start just offscreen to the right
-  let offset = 0; // Start fully onscreen
+    const activeSlots = [];
+    let headIndex = 0;
+    let offset = 0; // Start fully onscreen
 
-  // Initialize first set of images
-  for (let i = 0; i < numImages; i++) {
-    const imageContainer = document.createElement('div');
-    imageContainer.classList.add('marquee-image-container');
-    const img = document.createElement('img');
-    img.setAttribute('src', coverImages[i % coverImages.length]);
-    img.classList.add('marquee-image');
-    imageContainer.appendChild(img);
-    marqueeTrack.appendChild(imageContainer);
-    activeSlots.push(imageContainer);
-  }
-
-  // Fade in the marquee
-  marqueeTrack.classList.add('animated-fade-in');
-  
-  function updateMarquee() {
-    offset -= marqueeSpeed;
-
-    if (offset <= -slotWidth) {
-      const firstSlot = activeSlots.shift();
-      activeSlots.push(firstSlot);
-      marqueeTrack.appendChild(firstSlot);
-      // Reset track position to emulate infinite scroll
-      offset += slotWidth;
-
-      // Update content of the recycled image
-      headIndex = (headIndex + 1) % coverImages.length;
-      const nextImageIndex = (headIndex + numImages - 1) % coverImages.length;
-      firstSlot.querySelector('img').setAttribute('src', coverImages[nextImageIndex]);
+    // Initialize first set of images
+    for (let i = 0; i < numImages; i++) {
+      const imageContainer = document.createElement('div');
+      imageContainer.classList.add('marquee-image-container');
+      const img = document.createElement('img');
+      img.setAttribute('src', coverImages[i % coverImages.length]);
+      img.classList.add('marquee-image');
+      imageContainer.appendChild(img);
+      marqueeTrack.appendChild(imageContainer);
+      activeSlots.push(imageContainer);
     }
 
-    // Apply transform to marquee track
-    marqueeTrack.style.transform = `translateX(${offset}px)`;
+    // Fade in the marquee
+    marqueeTrack.classList.add('animated-fade-in');
+
+    function updateMarquee() {
+      offset -= marqueeSpeed;
+
+      if (offset <= -slotWidth) {
+        const firstSlot = activeSlots.shift();
+        activeSlots.push(firstSlot);
+        marqueeTrack.appendChild(firstSlot);
+        // Reset track position to emulate infinite scroll
+        offset += slotWidth;
+
+        // Update content of the recycled image
+        headIndex = (headIndex + 1) % coverImages.length;
+        const nextImageIndex = (headIndex + numImages - 1) % coverImages.length;
+        firstSlot.querySelector('img').setAttribute('src', coverImages[nextImageIndex]);
+      }
+
+      // Apply transform to marquee track
+      marqueeTrack.style.transform = `translateX(${offset}px)`;
+      marqueeAnimationFrame = requestAnimationFrame(updateMarquee);
+    }
+
     marqueeAnimationFrame = requestAnimationFrame(updateMarquee);
   }
 
-  marqueeAnimationFrame = requestAnimationFrame(updateMarquee);
-
 
   colorIndices.push(1000000);
-
-  console.log(colorIndices);
 
   colors.reverse()
   colorIndices.reverse();
 
   // Now we have to actually spit out the shows eh?
 
-  let currentTierColor = colors.pop() || '#FF00FF';
+  const hasTiers = tiers.length > 0;
+  let currentTierColor = colors.pop() || DEFAULT_TIER_COLOR;
   let nextColorIndex = colorIndices.pop() || 10000000;
 
   ranking.forEach((ID, rank) => {
     // Check for color update
     if (rank + 1 >= nextColorIndex) {
-      currentTierColor = colors.pop() || '#FF00FF';
+      currentTierColor = colors.pop() || DEFAULT_TIER_COLOR;
       nextColorIndex = colorIndices.pop() || 10000000;
     }
 
-    let opening = openings[ID];
-    console.log(opening);
+    let opening = entries[ID];
 
     let openingItem = document.createElement('div');
     openingItem.classList.add('ranking-item');
@@ -283,7 +370,15 @@ function buildRankings(json) {
     let rankSpan = document.createElement('p');
     rankSpan.innerHTML = `${rank + 1}`;
     rankSpan.classList.add('rank-index');
-    rankSpan.style.backgroundColor = currentTierColor;
+    // Standalone (no-tier) rankings use gold/silver/bronze for the top 3
+    // and leave the rest unstyled to blend with the list item background.
+    if (hasTiers) {
+      rankSpan.style.backgroundColor = currentTierColor;
+    } else if (rank < MEDAL_COLORS.length) {
+      rankSpan.style.backgroundColor = MEDAL_COLORS[rank];
+    } else {
+      rankSpan.classList.add('rank-index-plain');
+    }
 
     openingItem.appendChild(rankSpan);
 

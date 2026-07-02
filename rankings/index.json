@@ -1,0 +1,25 @@
+{
+  "collections": [
+    {
+      "id": "openings",
+      "label": "Openings",
+      "type": "yearly",
+      "years": [2025, 2024, 2023, 2022, 2021],
+      "path": "{year}/openings.json"
+    },
+    {
+      "id": "alltime-openings",
+      "label": "Top N Openings",
+      "type": "standalone",
+      "kicker": "Anime Rankings",
+      "path": "alltime-openings.json"
+    },
+    {
+      "id": "alltime-endings",
+      "label": "Top N Endings",
+      "type": "standalone",
+      "kicker": "Anime Rankings",
+      "path": "alltime-endings.json"
+    }
+  ]
+}

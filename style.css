@@ -55,14 +55,26 @@ body {
 
 #heading-container {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 1.75rem 0 1.25rem;
+    user-select: none;
 }
 
-#opening-heading {
-    text-align: center;
-    font-size: 2em;
-    font-weight: bold;
-    user-select: none;
+#brand-kicker {
+    margin: 0;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9a9a9a;
+}
+
+#header-controls {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
 }
 
 
@@ -173,7 +185,7 @@ body {
     object-fit: cover;
 }
 
-#opening-ranking {
+#ranking {
     display: grid;
     grid-template-columns: auto 1fr;
     box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
@@ -182,6 +194,11 @@ body {
 
     border-radius: 0.5em;
     overflow: hidden;
+}
+
+/* Standalone lists may omit tiers; drop the empty tier column so items span full width. */
+#ranking.no-tiers {
+    grid-template-columns: 1fr;
 }
 
 
@@ -228,6 +245,10 @@ body {
     text-align: center;
 }
 
+.rank-index.rank-index-plain {
+    border-right: solid 1px lightgray;
+}
+
 .op-title {
     flex: auto;
     padding-left: 0.5rem;
@@ -241,16 +262,46 @@ body {
     margin-right: 0.5rem;
 }
 
+#collection-select,
 #year-select {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    font-size: 2em;
+    font-family: inherit;
+    font-size: 1.9em;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0 1.1em 0 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23aaa' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 0.55em;
+    transition: color 0.15s ease;
+}
+
+#collection-select {
     font-weight: bold;
-    align-self: center;
-    margin-right: 1rem;
+    color: #1a1a1a;
+}
+
+#year-select {
+    font-weight: normal;
+    color: #8a8a8a;
+}
+
+#collection-select:hover,
+#year-select:hover {
+    color: royalblue;
+}
+
+#year-select[hidden] {
+    display: none;
 }
 
 select option {
-    font-size: 1em;
+    font-size: 1rem;
+    font-weight: normal;
+    color: #1a1a1a;
 }
 
 @keyframes fadeIn {
@@ -262,10 +313,6 @@ select option {
 @media screen and (max-width:480px) {
     body {
         padding: 0rem 0rem 2rem 0rem;
-    }
-
-    #heading-container {
-        flex-direction: column;
     }
 
     .award-item {
