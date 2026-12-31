@@ -286,6 +286,13 @@
             "id": 180746,
             "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx180746-eqDiHbzoHMFh.jpg",
             "showURL": "https://anilist.co/anime/180746"
+        },
+        {
+            "name": "Witch Hat Atelier",
+            "link": "https://v.animethemes.moe/TongariBoushiNoAtelier-OP1.webm",
+            "id": 147105,
+            "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx147105-rwOX8qyUy8gV.jpg",
+            "showURL": "https://anilist.co/anime/147105"
         }
     ],
     "tiers": [
@@ -304,49 +311,49 @@
         {
             "label": "A+",
             "low": 11,
-            "high": 15,
+            "high": 16,
             "color": "#FF0000"
         },
         {
             "label": "A",
-            "low": 15,
-            "high": 19,
+            "low": 16,
+            "high": 20,
             "color": "#FF9900"
         },
         {
             "label": "A-",
-            "low": 19,
-            "high": 27,
+            "low": 20,
+            "high": 28,
             "color": "#FFFF00"
         },
         {
             "label": "B+",
-            "low": 27,
-            "high": 29,
+            "low": 28,
+            "high": 30,
             "color": "#00FF00"
         },
         {
             "label": "B",
-            "low": 29,
-            "high": 31,
+            "low": 30,
+            "high": 32,
             "color": "#00FFFF"
         },
         {
             "label": "B-",
-            "low": 31,
-            "high": 34,
+            "low": 32,
+            "high": 35,
             "color": "#4A86E8"
         },
         {
             "label": "C",
-            "low": 34,
-            "high": 41,
+            "low": 35,
+            "high": 42,
             "color": "#674EA7"
         },
         {
             "label": "F",
-            "low": 41,
-            "high": 42,
+            "low": 42,
+            "high": 43,
             "color": "#FC86C4"
         }
     ],
@@ -363,6 +370,7 @@
         9,
         10,
         11,
+        41,
         12,
         13,
         14,
