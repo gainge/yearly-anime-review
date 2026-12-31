@@ -1,11 +1,103 @@
+:root {
+    color-scheme: light;
+    --bg: #e3e5ee;
+    --surface: #f3f4f9;
+    --surface-hover: #e4e6f0;
+    --ink: #2b2d3a;
+    --heading: #2b2d3a;
+    --muted: #5c5f73;
+    --muted-strong: #5c5f73;
+    --accent: #3552b8;
+    --rule: #d5d7e3;
+    --divider: #2b2d3a;
+    --placeholder: #c3c6d4;
+    --icon-filter: none;
+    --shadow-lg: 5px 7px 24px -6px rgba(50, 52, 80, 0.38);
+    --shadow-sm: 3px 4px 14px -4px rgba(50, 52, 80, 0.3);
+    --shadow-awards: 3px 4px 18px rgba(50, 52, 80, 0.35);
+
+    /* Blending tiers toward mid grey, not the near-white panel, keeps the pale ones distinct from the page. */
+    --tier-strength: 64%;
+    --tier-base: #b0b3c0;
+    --tier-ink-tint: 0%;
+    --tier-ink: #0c0d13;
+}
+
+/* Drop shadows vanish on dark pages, so dark themes add a hairline to keep panel edges visible. */
+:root[data-palette="midnight"] {
+    color-scheme: dark;
+    --bg: #14141b;
+    --surface: #1d1d27;
+    --surface-hover: #2a2a38;
+    --ink: #e8e8f2;
+    --heading: #f8f8ff;
+    --muted: #8f8fa3;
+    --muted-strong: #a3a3b8;
+    --accent: #93abff;
+    --rule: #32323f;
+    --divider: #14141b;
+    --placeholder: #32323f;
+    --icon-filter: invert(0.8);
+    --shadow-lg: 0 0 0 1px #32323f, 10px 10px 28px -4px rgba(0, 0, 0, 0.7);
+    --shadow-sm: 0 0 0 1px #32323f;
+    --shadow-awards: 0 0 0 1px #3a3a4a, 0 6px 24px rgba(0, 0, 0, 0.75);
+    --tier-strength: 44%;
+    --tier-base: #1d1d27;
+    --tier-ink-tint: 20%;
+    --tier-ink: white;
+}
+
+:root[data-palette="unit01"] {
+    color-scheme: dark;
+    --bg: #1c1230;
+    --surface: #291b45;
+    --surface-hover: #3a2861;
+    --ink: #eee8fa;
+    --heading: #a6f05a;
+    --muted: #a08fc4;
+    --muted-strong: #b7a6da;
+    --accent: #a6f05a;
+    --rule: #40305f;
+    --divider: #1c1230;
+    --placeholder: #40305f;
+    --icon-filter: invert(0.85);
+    --shadow-lg: 0 0 0 1px #4d3a73, 10px 10px 28px -4px rgba(0, 0, 0, 0.6);
+    --shadow-sm: 0 0 0 1px #4d3a73;
+    --shadow-awards: 0 0 0 1px #5a4585, 0 6px 24px rgba(0, 0, 0, 0.6);
+    --tier-strength: 62%;
+    --tier-base: #d6d0e4;
+    --tier-ink: black;
+}
+
+:root[data-palette="sakura"] {
+    --bg: #fbdfe6;
+    --surface: #fff7f9;
+    --surface-hover: #fde8ee;
+    --ink: #40202e;
+    --heading: #40202e;
+    --muted: #874a60;
+    --muted-strong: #874a60;
+    --accent: #b8245f;
+    --rule: #f1d0da;
+    --divider: #40202e;
+    --placeholder: #eebccb;
+    --shadow-lg: 8px 10px 28px -6px rgba(150, 50, 90, 0.45);
+    --shadow-sm: 4px 4px 14px -4px rgba(150, 50, 90, 0.35);
+    --shadow-awards: 4px 5px 20px rgba(150, 50, 90, 0.45);
+    --tier-strength: 58%;
+    --tier-base: #fff0f4;
+    --tier-ink: #2c1420;
+}
+
 html {
-    background-color: ghostwhite;
+    background-color: var(--bg);
 }
 
 body {
     /* font-family: Arial, Helvetica, sans-serif; */
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    background-color: ghostwhite;
+    background-color: var(--bg);
+    color: var(--ink);
 
     padding: 0rem 10rem 2rem 10rem;
     margin: 0;
@@ -38,9 +130,7 @@ body {
     max-width: 80%;
     max-height: 95%;
 
-    box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
-    -webkit-box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
-    -moz-box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
+    box-shadow: var(--shadow-lg);
 }
 
 #youtube {
@@ -68,7 +158,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #9a9a9a;
+    color: var(--muted);
 }
 
 #header-controls {
@@ -97,10 +187,10 @@ body {
 #awards {
     margin-bottom: 1rem;
     margin-top: 1rem;
-    background-color: ghostwhite;
+    background-color: var(--surface);
     align-content: center;
     padding: 0 1rem;
-    filter: drop-shadow(5px 5px 11px #929292);
+    box-shadow: var(--shadow-awards);
     border-radius: 0.5rem;
 }
 
@@ -120,7 +210,7 @@ body {
     text-decoration: underline;
     text-align: end;
     cursor: pointer;
-    color: royalblue;
+    color: var(--accent);
     font-weight: bold;
 }
 
@@ -130,6 +220,8 @@ body {
     display: flex;
     flex-direction: row;
     overflow: hidden;
+    /* Fading the images themselves works over any page background, including patterned ones. */
+    mask-image: linear-gradient(to right, transparent 1%, #000 10%, #000 90%, transparent 99%);
 }
 
 .animated-fade-in {
@@ -144,30 +236,6 @@ body {
     will-change: transform;
 }
 
-#cover-marquee-container:after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    bottom: 0;
-    right: 0;
-    pointer-events: none;
-    background-image: linear-gradient(to right, rgba(255,255,255,0), ghostwhite 90%);
-    width: 10%;
-    height: 100%;
-}
-
-#cover-marquee-container:before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    bottom: 0;
-    left: 0;
-    pointer-events: none;
-    background-image: linear-gradient(to left, rgba(255,255,255,0), ghostwhite 90%);
-    width: 10%;
-    height: 100%;
-}
-
 .marquee-image-container {
     flex: 0 0 125px;
     height: 100%;
@@ -176,7 +244,7 @@ body {
     justify-content: center;
     overflow: hidden;
     border-radius: 5px;
-    background: #aaa;
+    background: var(--placeholder);
 }
 
 .marquee-image {
@@ -188,9 +256,7 @@ body {
 #ranking {
     display: grid;
     grid-template-columns: auto 1fr;
-    box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
-    -webkit-box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
-    -moz-box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
+    box-shadow: var(--shadow-lg);
 
     border-radius: 0.5em;
     overflow: hidden;
@@ -209,26 +275,34 @@ body {
     font-size: 2em;
     text-align: center;
     align-content: center;
-    border-right: solid 2px black;
+    border-right: solid 2px var(--divider);
     min-width: 150px;
     user-select: none;
 }
 
+
+/* Tier colours are authored in the ranking JSON; themes adjust how strongly they
+   show rather than overriding them, so rankings never need per-theme colours. */
+.tier,
+.rank-index {
+    background-color: color-mix(in oklab, var(--tier-color) var(--tier-strength), var(--tier-base));
+    color: color-mix(in oklab, var(--tier-color) var(--tier-ink-tint), var(--tier-ink));
+}
 
 .ranking-item {
     display: flex;
     font-family: monospace;
     font-size: 1.5em;
     cursor: pointer;
-    background-color: ghostwhite;
+    background-color: var(--surface);
 }
 
 .op-title {
-    border-bottom: solid 1px lightgray;
+    border-bottom: solid 1px var(--rule);
 }
 
 .ranking-item:hover {
-    background-color: rgb(232, 232, 232);
+    background-color: var(--surface-hover);
 }
 
 .ranking-item>p {
@@ -246,7 +320,7 @@ body {
 }
 
 .rank-index.rank-index-plain {
-    border-right: solid 1px lightgray;
+    border-right: solid 1px var(--rule);
 }
 
 .op-title {
@@ -256,6 +330,7 @@ body {
 
 
 .link-icon {
+    filter: var(--icon-filter);
     width: 1rem;
     height: 1rem;
     margin-top: 0.5rem;
@@ -275,7 +350,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #9a9a9a;
+    color: var(--muted);
     text-align: center;
     user-select: none;
 }
@@ -283,10 +358,10 @@ body {
 #honorable-mentions {
     display: flex;
     flex-direction: column;
-    background-color: ghostwhite;
+    background-color: var(--surface);
     border-radius: 0.5em;
     overflow: hidden;
-    box-shadow: 4px 4px 14px -4px rgba(0, 0, 0, 0.35);
+    box-shadow: var(--shadow-sm);
 }
 
 .honorable-mention-item {
@@ -295,18 +370,18 @@ body {
     font-family: monospace;
     font-size: 1em;
     cursor: pointer;
-    background-color: ghostwhite;
+    background-color: var(--surface);
 }
 
 .honorable-mention-item:hover {
-    background-color: rgb(232, 232, 232);
+    background-color: var(--surface-hover);
 }
 
 .honorable-mention-item .op-title {
     flex: auto;
     padding: 0.35rem 0.5rem;
     margin: 0;
-    border-bottom: solid 1px lightgray;
+    border-bottom: solid 1px var(--rule);
 }
 
 .honorable-mention-item:last-child .op-title {
@@ -339,17 +414,17 @@ body {
 
 #collection-select {
     font-weight: bold;
-    color: #1a1a1a;
+    color: var(--heading);
 }
 
 #year-select {
     font-weight: normal;
-    color: #8a8a8a;
+    color: var(--muted-strong);
 }
 
 #collection-select:hover,
 #year-select:hover {
-    color: royalblue;
+    color: var(--accent);
 }
 
 #year-select[hidden] {
@@ -359,7 +434,8 @@ body {
 select option {
     font-size: 1rem;
     font-weight: normal;
-    color: #1a1a1a;
+    background-color: var(--surface);
+    color: var(--ink);
 }
 
 @keyframes fadeIn {
@@ -390,16 +466,14 @@ select option {
         max-width: 80%;
         max-height: 35%;
 
-        box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
-        -webkit-box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
-        -moz-box-shadow: 10px 10px 28px -4px rgba(0, 0, 0, 0.52);
+        box-shadow: var(--shadow-lg);
     }
 
     .tier {
         margin: 0;
         font-size: 1em;
         text-align: center;
-        border-right: solid 2px black;
+        border-right: solid 2px var(--divider);
         min-width: 0px;
     }
 
@@ -408,5 +482,99 @@ select option {
         font-family: monospace;
         font-size: 0.8em;
         cursor: pointer;
+    }
+}
+
+#theme-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Half-filled disc drawn from the active theme, so the button doubles as its swatch. */
+#theme-button::before {
+    content: "";
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: auto;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--accent) 50%, var(--surface) 50%);
+}
+
+#theme-button:hover {
+    background: var(--surface-hover);
+}
+
+#theme-button:focus-visible,
+#theme-menu label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+#theme-menu {
+    inset: 4rem 1rem auto auto;
+    margin: 0;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-awards);
+}
+
+#theme-menu legend {
+    position: absolute;
+    clip-path: inset(50%);
+}
+
+#theme-menu label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+    padding: 0 1rem 0 0.6rem;
+    border-radius: 0.35rem;
+    cursor: pointer;
+}
+
+#theme-menu label:hover {
+    background: var(--surface-hover);
+}
+
+#theme-menu label:has(:checked) {
+    font-weight: bold;
+    color: var(--accent);
+}
+
+#theme-menu input {
+    position: absolute;
+    opacity: 0;
+}
+
+.theme-swatch {
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    border: 1px solid #8888;
+}
+
+/* The heading fills the width on phones, so the button sits flush in the corner to keep
+   its full-size tap area clear of the dropdowns. */
+@media screen and (max-width:480px) {
+    #theme-button {
+        top: 0;
+        right: 0;
+    }
+
+    #theme-menu {
+        inset: 2.75rem 0.5rem auto auto;
     }
 }

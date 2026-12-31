@@ -9,11 +9,17 @@
     <script>
         window.HELP_IMPROVE_VIDEOJS = false;
     </script>
+    <!-- Blocking on purpose: the saved theme must be set before first paint. -->
+    <script src="./theme.js"></script>
     <link rel="stylesheet" href="style.css">
     <title>Anime Year in Review</title>
 </head>
 
 <body>
+    <button id="theme-button" type="button" popovertarget="theme-menu" aria-label="Choose theme"></button>
+    <fieldset id="theme-menu" popover>
+        <legend>Theme</legend>
+    </fieldset>
     <div id="heading-container">
         <p id="brand-kicker">Anime Year in Review</p>
         <div id="header-controls">

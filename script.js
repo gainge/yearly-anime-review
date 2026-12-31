@@ -247,7 +247,7 @@ function buildRankings(json) {
     tier.classList.add('tier');
 
     tier.innerHTML = tierData.label;
-    tier.style.backgroundColor = tierData.color;
+    tier.style.setProperty('--tier-color', tierData.color);
     tier.style.gridColumnStart = 1;
     tier.style.gridColumnEnd = 2;
     tier.style.gridRowStart = tierData.low;
@@ -384,9 +384,9 @@ function buildRankings(json) {
     // Standalone (no-tier) rankings use gold/silver/bronze for the top 3
     // and leave the rest unstyled to blend with the list item background.
     if (hasTiers) {
-      rankSpan.style.backgroundColor = currentTierColor;
+      rankSpan.style.setProperty('--tier-color', currentTierColor);
     } else if (rank < MEDAL_COLORS.length) {
-      rankSpan.style.backgroundColor = MEDAL_COLORS[rank];
+      rankSpan.style.setProperty('--tier-color', MEDAL_COLORS[rank]);
     } else {
       rankSpan.classList.add('rank-index-plain');
     }
