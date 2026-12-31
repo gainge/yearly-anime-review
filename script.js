@@ -4,7 +4,7 @@ const LINK_ICON = './res/foreign.png';
 const COLLECTION_QUERY_PARAM = 'c';
 const YEAR_QUERY_PARAM = 'y';
 const LEGACY_YEAR_QUERY_PARAM = 'year';
-const DEFAULT_MARQUEE_SPEED = 0.20; // px per frame
+const DEFAULT_MARQUEE_SPEED = 0.10; // px per frame
 const DEFAULT_TIER_COLOR = '#888888';
 const MEDAL_COLORS = ['#ebb92a', '#a9b7cc', '#d97b3a']; // gold, silver, bronze
 // Brand line above the title; the common yearly case uses this, standalone
