@@ -61,10 +61,10 @@
       "showURL": "https://anilist.co/anime/103572/Gotoubun-no-Hanayome/"
     },
     {
-      "name": "Hunter x Hunter ED5",
-      "link": "https://animethemes.moe/video/HunterHunter2011-ED5.webm",
-      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png",
-      "showURL": "https://anilist.co/anime/11061/HUNTERHUNTER-2011/"
+      "name": "Suki ni Shina Yo",
+      "link": "https://v.animethemes.moe/DrStoneS3Part2-ED1-NCBD1080.webm",
+      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx162670-07XrFq2hreTx.jpg",
+      "showURL": "https://anilist.co/anime/162670/Dr-STONE-NEW-WORLD-Part-2/"
     }
   ],
   "ranking": [
@@ -79,5 +79,31 @@
     8,
     9,
     10
+  ],
+  "honorableMentions": [
+    {
+      "name": "Vanilla Salt",
+      "link": "https://animethemes.moe/video/Toradora-ED1.webm",
+      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg",
+      "showURL": "https://anilist.co/anime/4224/Toradora/"
+    },
+    {
+      "name": "FMA:B ED4",
+      "link": "https://animethemes.moe/video/FullmetalAlchemistBrotherhood-ED4.webm",
+      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5114-nSWCgQlmOMtj.jpg",
+      "showURL": "https://anilist.co/anime/5114/Hagane-no-Renkinjutsushi-FULLMETAL-ALCHEMIST/"
+    },
+    {
+      "name": "Eizouken",
+      "link": "https://animethemes.moe/video/Eizouken-ED1-NCBD1080.webm",
+      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx109298-suwdIUbJEPJx.png",
+      "showURL": "https://anilist.co/anime/109298/Eizouken-ni-wa-Te-wo-Dasu-na/"
+    },
+    {
+      "name": "Dakara Hitori Janai",
+      "link": "https://animethemes.moe/video/BokuNoHeroAcademiaS2-ED1v2-NCBD1080.webm",
+      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21856-gutauxhWAwn6.png",
+      "showURL": "https://anilist.co/anime/21856/Boku-no-Hero-Academia-2/"
+    }
   ]
 }

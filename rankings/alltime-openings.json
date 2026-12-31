@@ -25,16 +25,16 @@
       "showURL": "https://anilist.co/anime/107226/Dumbbell-Nan-Kilo-Moteru/"
     },
     {
-      "name": "Kokkoku",
-      "link": "https://animethemes.moe/video/Kokkoku-OP1v6.webm",
-      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100332-5saXfqfB8nvF.jpg",
-      "showURL": "https://anilist.co/anime/100332/Kokkoku/"
-    },
-    {
       "name": "Undead Unluck",
       "link": "https://v.animethemes.moe/UndeadUnluck-OP1-NCBD1080.webm",
       "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154116-3ydDI9hhvPgw.png",
       "showURL": "https://anilist.co/anime/154116/Undead-Unluck/"
+    },
+    {
+      "name": "Kokkoku",
+      "link": "https://animethemes.moe/video/Kokkoku-OP1v6.webm",
+      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100332-5saXfqfB8nvF.jpg",
+      "showURL": "https://anilist.co/anime/100332/Kokkoku/"
     },
     {
       "name": "High Score Girl",
@@ -55,7 +55,7 @@
       "showURL": "https://anilist.co/anime/116267/Tonikaku-Kawaii/"
     },
     {
-      "name": "Haikyuu S2 OP2",
+      "name": "Fly High!!",
       "link": "https://animethemes.moe/video/HaikyuuS2-OP2-NCBD1080.webm",
       "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20992-aHgNbcalVEqk.png",
       "showURL": "https://anilist.co/anime/20992/Haikyuu-2nd-Season/"
@@ -89,6 +89,23 @@
     6,
     7,
     8,
-    9
+    9,
+    10,
+    11,
+    12
+  ],
+  "honorableMentions": [
+    {
+      "name": "Re:Creators",
+      "link": "https://animethemes.moe/video/ReCreators-OP1.webm",
+      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97980-9NQwPW0igSMk.jpg",
+      "showURL": "https://anilist.co/anime/97980/ReCREATORS/"
+    },
+    {
+      "name": "Net Juu no Susume",
+      "link": "https://animethemes.moe/video/NetjuuNoSusume-OP1-NCBD1080.webm",
+      "coverImage": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99726-tta6v7TKGYKa.jpg",
+      "showURL": "https://anilist.co/anime/99726/Netjuu-no-Susume/"
+    }
   ]
 }

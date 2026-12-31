@@ -193,12 +193,23 @@ function getMarqueeTrackElement() {
   return document.getElementById('cover-marquee-track');
 }
 
+function getHonorableMentionsContainerElement() {
+  return document.getElementById('honorable-mentions-container');
+}
+
+function getHonorableMentionsParentElement() {
+  return document.getElementById('honorable-mentions');
+}
+
 function clearRankings() {
   const rankingParent = getRankingParentElement();
   rankingParent.innerHTML = '';
 
   const awardsParent = getAwardsParentElement();
   awardsParent.innerHTML = '';
+
+  const honorableMentionsParent = getHonorableMentionsParentElement();
+  honorableMentionsParent.innerHTML = '';
 }
 
 function clearMarquee() {
@@ -410,6 +421,43 @@ function buildRankings(json) {
 
     // Finally add the parent
     rankingParent.appendChild(openingItem);
+  });
+
+  // Write out the honorable mentions, if any — an unordered, visually
+  // compact list that sits below the main ranking.
+  const honorableMentions = json.honorableMentions || [];
+  const honorableMentionsContainer = getHonorableMentionsContainerElement();
+  const honorableMentionsParent = getHonorableMentionsParentElement();
+  honorableMentionsContainer.style.display = honorableMentions.length > 0 ? '' : 'none';
+
+  honorableMentions.forEach(opening => {
+    let mentionItem = document.createElement('div');
+    mentionItem.classList.add('honorable-mention-item');
+
+    let mentionDetail = document.createElement('p');
+    mentionDetail.innerHTML = opening.name;
+    if (opening.link.indexOf('youtu') >= 0) {
+      mentionDetail.onclick = () => window.open(opening.link, '_blank').focus();
+    } else {
+      mentionDetail.onclick = () => playVideo(opening.link);
+    }
+    mentionDetail.classList.add('op-title');
+
+    mentionItem.appendChild(mentionDetail);
+
+    let showLink = document.createElement('a');
+    showLink.setAttribute('href', opening.showURL || 'https://www.youtube.com/channel/UCO_aKKYxn4tvrqPjcTzZ6EQ');
+    showLink.setAttribute('target', '_blank');
+
+    let linkIcon = document.createElement('img');
+    linkIcon.setAttribute('src', LINK_ICON);
+    linkIcon.classList.add('link-icon');
+
+    showLink.appendChild(linkIcon);
+
+    mentionItem.appendChild(showLink);
+
+    honorableMentionsParent.appendChild(mentionItem);
   });
 }
 

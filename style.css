@@ -262,6 +262,64 @@ body {
     margin-right: 0.5rem;
 }
 
+#honorable-mentions-container {
+    margin-top: 2.5rem;
+    max-width: 26rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#honorable-mentions-label {
+    margin: 0 0 0.5rem;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9a9a9a;
+    text-align: center;
+    user-select: none;
+}
+
+#honorable-mentions {
+    display: flex;
+    flex-direction: column;
+    background-color: ghostwhite;
+    border-radius: 0.5em;
+    overflow: hidden;
+    box-shadow: 4px 4px 14px -4px rgba(0, 0, 0, 0.35);
+}
+
+.honorable-mention-item {
+    display: flex;
+    align-items: center;
+    font-family: monospace;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: ghostwhite;
+}
+
+.honorable-mention-item:hover {
+    background-color: rgb(232, 232, 232);
+}
+
+.honorable-mention-item .op-title {
+    flex: auto;
+    padding: 0.35rem 0.5rem;
+    margin: 0;
+    border-bottom: solid 1px lightgray;
+}
+
+.honorable-mention-item:last-child .op-title {
+    border-bottom: none;
+}
+
+.honorable-mention-item .link-icon {
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-top: 0;
+    margin-right: 0.5rem;
+}
+
 #collection-select,
 #year-select {
     font-family: inherit;
