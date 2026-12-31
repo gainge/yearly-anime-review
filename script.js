@@ -41,7 +41,8 @@ function resolveSlice(collection, requestedYear) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const video = document.getElementById('opening-video');
-  video.volume = 0.5;
+  // Videos play as soon as they open, so start quieter to be less jarring
+  video.volume = 0.30;
 
   fetch(`${RANKINGS_DIR}/${MANIFEST_FILE}`, { cache: 'no-store' })
     .then(response => response.json())
@@ -154,26 +155,30 @@ function playVideo(url) {
   source.setAttribute('src', url);
   video.load();
   
-  modal.style.display = 'inherit';
-  video.style.display = 'inherit';
+  // A modal dialog lets the browser handle Escape. Key listeners on the page miss it
+  // while one of the player's built-in controls has focus.
+  modal.showModal();
+
+  // Browsers only route the spacebar and other playback keys to a focused player.
+  video.focus();
+  // Rejects when the browser blocks autoplay or the viewer closes the player before it
+  // loads. The controls stay usable either way.
+  video.play().catch(() => { });
 
   stopMarquee();
 }
 
-function stopVideo() {
-  const modal = document.getElementById('modal');
-  const video = document.getElementById('opening-video');
-
-  video.pause();
-
-  modal.style.display = 'none';
-  video.style.display = 'none';
-
+// Runs however the dialog closes, including by Escape.
+function onModalClose() {
+  document.getElementById('opening-video').pause();
   resumeMarquee();
 }
 
-function onModalClick() {
-  stopVideo();
+function onModalClick(event) {
+  // Browsers toggle playback on a click in the picture, so only the area around it closes.
+  if (event.target.id !== 'opening-video') {
+    document.getElementById('modal').close();
+  }
 }
 
 

@@ -45,11 +45,11 @@
         </div>
     </div>
 
-    <div id="modal" onclick="onModalClick()">
-        <video id="opening-video" class="video" controls preload="auto">
+    <dialog id="modal" aria-label="Video player" onclick="onModalClick(event)" onclose="onModalClose()">
+        <video id="opening-video" class="video" controls preload="auto" tabindex="0">
             <source id="video-source" type="video/webm" />
         </video>
-    </div>
+    </dialog>
 </body>
 <script src="./script.js"></script>
 

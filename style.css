@@ -105,20 +105,23 @@ body {
 
 
 #modal {
-    display: none;
     position: fixed;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-
-    background-color: #04040477;
-    height: 100%;
+    inset: 0;
     width: 100%;
-    z-index: 10;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+    background-color: #04040477;
+}
+
+/* #modal fills the screen and supplies the shade; the browser's own would stack on it. */
+#modal::backdrop {
+    background: none;
 }
 
 #opening-video {
-    display: none;
     position: fixed;
     left: 50%;
     top: 50%;
@@ -131,6 +134,12 @@ body {
     max-height: 95%;
 
     box-shadow: var(--shadow-lg);
+}
+
+/* The player takes focus whenever it opens and is the only thing in use while it does,
+   so an outline would mark nothing useful. Its controls keep their own. */
+#opening-video:focus-visible {
+    outline: none;
 }
 
 #youtube {
@@ -454,7 +463,6 @@ select option {
     }
 
     #opening-video {
-        display: none;
         position: fixed;
         left: 50%;
         top: 50%;
@@ -462,8 +470,8 @@ select option {
         background-color: #04040477;
         aspect-ratio: 16 / 9;
 
-        width: 80%;
-        max-width: 80%;
+        width: 9%;
+        max-width: 90%;
         max-height: 35%;
 
         box-shadow: var(--shadow-lg);
