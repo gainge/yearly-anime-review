@@ -496,18 +496,8 @@ select option {
     }
 
     #opening-video {
-        position: fixed;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        background-color: #04040477;
-        aspect-ratio: 16 / 9;
-
-        width: 9%;
+        width: 90%;
         max-width: 90%;
-        max-height: 35%;
-
-        box-shadow: var(--shadow-lg);
     }
 
     .tier {
