@@ -328,6 +328,13 @@ body {
     text-align: center;
 }
 
+/* Medals skip the theme blend because gold and bronze turn muddy when muted.
+   The ink is fixed because the fill is the same in every theme. */
+.rank-index.rank-index-medal {
+    background-color: var(--tier-color);
+    color: #17130c;
+}
+
 .rank-index.rank-index-plain {
     border-right: solid 1px var(--rule);
 }
@@ -338,12 +345,40 @@ body {
 }
 
 
+.show-link {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    padding: 0 0.5rem;
+    transition: background-color 0.15s ease;
+}
+
+/* Tinted with the accent because the row's own hover is already showing underneath. */
+.show-link:hover,
+.show-link:focus-visible {
+    background-color: color-mix(in oklab, var(--accent) 22%, transparent);
+}
+
+/* Inset because the list clips anything drawn outside its rounded edges. */
+.show-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+/* The list's clipping alone would shave the focus outline thin at its rounded corners. */
+:first-child > .show-link,
+.tier + .ranking-item > .show-link {
+    border-top-right-radius: 0.5rem;
+}
+
+:last-child > .show-link {
+    border-bottom-right-radius: 0.5rem;
+}
+
 .link-icon {
     filter: var(--icon-filter);
     width: 1rem;
     height: 1rem;
-    margin-top: 0.5rem;
-    margin-right: 0.5rem;
 }
 
 #honorable-mentions-container {
@@ -400,8 +435,6 @@ body {
 .honorable-mention-item .link-icon {
     width: 0.85rem;
     height: 0.85rem;
-    margin-top: 0;
-    margin-right: 0.5rem;
 }
 
 #collection-select,

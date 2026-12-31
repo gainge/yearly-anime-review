@@ -6,7 +6,7 @@ const YEAR_QUERY_PARAM = 'y';
 const LEGACY_YEAR_QUERY_PARAM = 'year';
 const DEFAULT_MARQUEE_SPEED = 0.20; // px per frame
 const DEFAULT_TIER_COLOR = '#888888';
-const MEDAL_COLORS = ['#d4af37', '#a8a9ad', '#cd7f32']; // gold, silver, bronze
+const MEDAL_COLORS = ['#ebb92a', '#a9b7cc', '#d97b3a']; // gold, silver, bronze
 // Brand line above the title; the common yearly case uses this, standalone
 // collections override it via the manifest's `kicker` field.
 const DEFAULT_KICKER = 'Anime Year in Review';
@@ -391,6 +391,7 @@ function buildRankings(json) {
     if (hasTiers) {
       rankSpan.style.setProperty('--tier-color', currentTierColor);
     } else if (rank < MEDAL_COLORS.length) {
+      rankSpan.classList.add('rank-index-medal');
       rankSpan.style.setProperty('--tier-color', MEDAL_COLORS[rank]);
     } else {
       rankSpan.classList.add('rank-index-plain');
@@ -413,6 +414,7 @@ function buildRankings(json) {
 
     // Add the show link icon
     let showLink = document.createElement('a');
+    showLink.classList.add('show-link');
     showLink.setAttribute('href', opening.showURL || 'https://www.youtube.com/channel/UCO_aKKYxn4tvrqPjcTzZ6EQ');
     showLink.setAttribute('target', '_blank')
 
@@ -451,6 +453,7 @@ function buildRankings(json) {
     mentionItem.appendChild(mentionDetail);
 
     let showLink = document.createElement('a');
+    showLink.classList.add('show-link');
     showLink.setAttribute('href', opening.showURL || 'https://www.youtube.com/channel/UCO_aKKYxn4tvrqPjcTzZ6EQ');
     showLink.setAttribute('target', '_blank');
 
