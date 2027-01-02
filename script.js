@@ -42,7 +42,7 @@ function resolveSlice(collection, requestedYear) {
 document.addEventListener('DOMContentLoaded', () => {
   const video = document.getElementById('opening-video');
   // Videos play as soon as they open, so start quieter to be less jarring
-  video.volume = 0.40;
+  video.volume = 0.45;
 
   fetch(`${RANKINGS_DIR}/${MANIFEST_FILE}`, { cache: 'no-store' })
     .then(response => response.json())
